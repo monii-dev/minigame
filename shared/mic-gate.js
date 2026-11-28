@@ -11,8 +11,8 @@
   async function request({ask=true}={}){
     if(busy)return false;
     // Keep the permission request in the original click's activation when possible.
-    if(state!=='granted'&&ask&&!confirm('이 게임은 마이크 사용에 동의해야 플레이할 수 있습니다. 마이크 사용에 동의하시겠습니까?'))return false;
-    if(state!=='granted'&&!ask)return false;
+    if(state!=='granted'&&ask){const message='이 게임은 마이크 사용에 동의해야 플레이할 수 있습니다. 마이크 사용에 동의하시겠습니까?';const accepted=window.ArcadeConfirm?await window.ArcadeConfirm(message,'마이크 사용 동의'):confirm(message);if(!accepted)return false;}
+    if(busy||state!=='granted'&&!ask)return false;
     busy=(async()=>{
       let stream;
       try{
@@ -22,7 +22,7 @@
         set('granted');return true;
       }catch(e){
         set(e.name==='NotAllowedError'?'denied':'unavailable');
-        if(ask)alert(e.name==='NotAllowedError'?'마이크 사용이 허용되지 않았습니다. 브라우저 사이트 권한에서 마이크를 허용한 뒤 다시 눌러주세요.': '마이크를 사용할 수 없습니다. 마이크 연결과 HTTPS 또는 localhost 접속을 확인해 주세요.');
+        if(ask){const message=e.name==='NotAllowedError'?'마이크 사용이 허용되지 않았습니다. 브라우저 사이트 권한에서 마이크를 허용한 뒤 다시 눌러주세요.':'마이크를 사용할 수 없습니다. 마이크 연결과 HTTPS 또는 localhost 접속을 확인해 주세요.';if(window.ArcadeAlert)await window.ArcadeAlert(message);else alert(message);}
         return false;
       }finally{stream?.getTracks().forEach(t=>t.stop());}
     })();
