@@ -112,4 +112,31 @@ async function connect(create,ask=true){if(active||micGateBusy)return;micGateBus
 $('name').value=saved('mp.name');$('room').value=(new URLSearchParams(location.search).get('room')||'').toUpperCase().slice(0,6);paint($('canvas'),[]);updateVoiceUI();
 $('homeNotice').insertAdjacentHTML('beforebegin','<p id="micGateHint" class="mic-gate-hint" role="status"></p>');ArcadeMic.watch(setHomeMicGate);document.addEventListener('pointerdown',()=>{if(joined||micStream)initAudio()},{capture:true,passive:true});document.addEventListener('keydown',()=>{if(joined||micStream)initAudio()},{capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(joined||micStream))initAudio()});
 ArcadeMic.ready.then(()=>{if(ArcadeMic.granted&&/^[A-Z0-9]{6}$/.test($('room').value))connect(false,false);});
-</script></body></html>
+</script><style id="arcadeFullscreenStyle">#arcadeFullscreen{position:fixed!important;top:calc(10px + env(safe-area-inset-top,0px))!important;right:calc(10px + env(safe-area-inset-right,0px))!important;z-index:2147483646!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;padding:8px!important;margin:0!important;border:1px solid #ffffff40!important;border-radius:10px!important;background:#172131e8!important;color:#fff!important;box-shadow:0 2px 12px #0003!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important;line-height:1!important;transform:none!important}#arcadeFullscreen svg{display:block!important;width:22px!important;height:22px!important;pointer-events:none!important}#arcadeFullscreen:focus-visible{outline:2px solid #72dce8!important;outline-offset:2px}#arcadeFullscreen:hover{background:#30445a!important}header{padding-right:max(60px,calc(60px + env(safe-area-inset-right,0px))) !important}</style><script>(()=>{
+ const root=document.documentElement, doc=document;
+ const button=doc.createElement('button');button.id='arcadeFullscreen';button.type='button';
+ const expand='M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5';
+ const shrink='M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5';
+ const request=root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen;
+ const exit=doc.exitFullscreen||doc.webkitExitFullscreen||doc.webkitCancelFullScreen;
+ const full=()=>!!(doc.fullscreenElement||doc.webkitFullscreenElement||doc.webkitCurrentFullScreenElement||doc.webkitIsFullScreen);
+ const supported=!!(request&&exit&&(doc.fullscreenEnabled!==false||doc.webkitFullscreenEnabled===true));
+ let autoPending=supported, busy=false;
+ function render(){const on=full();const label=on?'전체화면 해제':'전체화면';button.title=label;button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(on));button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+(on?shrink:expand)+'"/></svg>';if(on)autoPending=false;}
+ function toggle(automatic=false){
+  if(busy)return;
+  if(!supported){if(!automatic)alert('이 브라우저는 전체화면 기능을 지원하지 않습니다.');return;}
+  if(automatic&&(!autoPending||full()))return;
+  if(!automatic)autoPending=false;
+  busy=true;
+  const wasFull=full();
+  const done=()=>{busy=false;render();};
+  const fail=()=>{done();if(!automatic)alert('전체화면을 전환할 수 없습니다. 브라우저 설정을 확인해 주세요.');};
+  try{if(wasFull&&doc.pointerLockElement)doc.exitPointerLock?.();const result=wasFull?exit.call(doc):request.call(root);if(result&&typeof result.then==='function')result.then(done,fail);else {setTimeout(done,350);}}catch(e){fail();}
+ }
+ function gesture(e){if(!autoPending||!e.isTrusted||e.target.closest?.('#arcadeFullscreen'))return;if(e.type==='keydown'&&(e.key==='Escape'||e.ctrlKey||e.altKey||e.metaKey||e.repeat))return;toggle(true);}
+ button.addEventListener('pointerdown',e=>e.stopPropagation());button.addEventListener('pointerup',e=>e.stopPropagation());button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggle(false);});
+ button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation();});
+ doc.body.appendChild(button);doc.addEventListener('fullscreenchange',render);doc.addEventListener('webkitfullscreenchange',render);doc.addEventListener('click',gesture,true);doc.addEventListener('keydown',gesture,true);render();
+ if(navigator.userActivation?.isActive)toggle(true);
+})();</script></body></html>
