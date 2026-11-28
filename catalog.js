@@ -22,10 +22,10 @@
     const play=el('span','play',info?'플레이':'정보 없음');
     card.append(icon,details,play);list.append(card);
     if(info&&m.voice===true){
-      const status=el('span','mic-status','마이크 확인 중');meta.append(status);
+      const status=el('span','mic-status','마이크 필수');meta.append(status);
       const url=card.href;let navigating=false;
       // Keep the card focusable so a locked control can still ask for permission.
-      function update(){const locked=!ArcadeMic.granted;card.classList.toggle('mic-locked',locked);card.setAttribute('aria-disabled',String(locked));play.textContent=locked?'마이크 허용 필요':'플레이';status.textContent=locked?'마이크 필수':'마이크 허용됨';}
+      function update(){const locked=!ArcadeMic.granted;card.classList.toggle('mic-locked',locked);card.setAttribute('aria-disabled',String(locked));play.textContent=locked?'마이크 허용 필요':'플레이';}
       ArcadeMic.watch(update);
       card.addEventListener('click',async e=>{e.preventDefault();if(navigating)return;navigating=true;card.setAttribute('aria-busy','true');try{if(await ArcadeMic.request())location.assign(url);}finally{navigating=false;card.removeAttribute('aria-busy');}});
       // Remove the actual href so open-in-new-tab/context-menu cannot bypass the gate.
