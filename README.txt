@@ -1,15 +1,5 @@
 ARCADE v2.9 — ChronoMesh 1.0 (정식 명칭)
 
-[배포]
-1. 압축을 풉니다. Windows에서 install.cmd를 실행합니다.
-2. SUCCESS가 표시되면 install.cmd만 삭제합니다. 실패하면 배포하지 마세요.
-3. 나머지 파일 전체를 GitHub Pages에 배포합니다. 기존 배포 파일을 전체 교체하면 구버전 파일이 남지 않습니다.
-   shared/lib/의 JS 파일과 라이선스 파일도 포함해야 합니다.
-   인터넷에서 npm 레지스트리의 고정 버전 Three.js 0.160.0, qrcodejs 1.0.0을 내려받아 무결성을 확인합니다. CDN 폴백은 없습니다.
-   설치에는 Windows PowerShell 5.1, tar.exe, 인터넷 연결이 필요합니다.
-로컬 테스트: python -m http.server 8000 실행 후 http://localhost:8000 접속.
-멀티플레이와 마이크 사용은 HTTPS 또는 localhost 환경이 필요합니다. 다른 기기로 공유할 때는 실제 배포 주소를 사용하세요.
-
 [ChronoMesh 1.0]
 정적 웹사이트에서 자체 백엔드 서버 없이 외부 통신 서비스를 활용해 인증·암호화·접근 제어가 적용된 동적 다중 사용자 P2P 통신을 구현하는 네트워크 아키텍처입니다. 공용 시간축과 게임 물리는 핵심 기술 정의에 포함하지 않습니다.
 WINK MAFIA, DRAW TALK, BUMPER ARENA가 shared/chronomesh/를 공용 사용합니다. OCEAN ABYSS는 싱글플레이입니다.
