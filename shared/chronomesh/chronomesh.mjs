@@ -3,7 +3,7 @@ import {MQTT} from './mqtt.mjs';
 import {token,validToken,id} from './crypto.mjs';
 export {Mesh} from './mesh.mjs';
 export * from './physics.mjs';
-export const VERSION='0.4.0';
+export const VERSION='1.0.0';
 const MAX_TEXT=240000,CHUNK=10000, validAlias=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(s);
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 export class GameClient {
