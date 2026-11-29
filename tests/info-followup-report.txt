@@ -1,0 +1,12 @@
+Information UI follow-up verification
+
+PASS home first, security tabs, nested explanation, dismiss
+PASS manual i button
+PASS home seen flag
+PASS closing online modal without opt-out
+PASS online opt-out persistence
+PASS 4 viewport sizes, reopening guidance, server/DDoS links, opt-out not saved on X
+PASS 7 back parameter variants, fixed target
+PASS JavaScript syntax checks (shared/info.js and information page scripts).
+
+Limitations: isolated Chromium srcdoc test, simulated localStorage and navigation; real deployed website, external links, physical mobile device and live P2P connections not tested. Original vendor libraries remain absent; install-libraries.cmd is still required. No network engine or game logic changed.

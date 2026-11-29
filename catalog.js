@@ -11,7 +11,7 @@
   });}
   function render(name,base,info){
     const m=info||{},card=el(info?'a':'div',info?'game':'game pending');
-    if(info){const local=location.protocol==='file:';const url=new URL(base+'index.html',location.href);url.searchParams.set('back',local?'../../index.html':new URL('./index.html',location.href).pathname);card.href=url.href;}
+    if(info){const url=new URL(base+'index.html',location.href);url.searchParams.set('back','1');card.href=url.href;}
     card.style.setProperty('--accent',safeColor(m.color,'#d6fa7d'));card.style.setProperty('--iconbg',safeColor(m.iconBackground,'#292d36'));
     const icon=el('div','gameicon'),img=el('img');img.alt='';img.src=base+'favicon.svg';img.onerror=()=>icon.replaceChildren(el('span','fallback',name.slice(0,1)));icon.append(img);
     const details=el('div','details'),meta=el('div','meta'),p=m.players||{};
